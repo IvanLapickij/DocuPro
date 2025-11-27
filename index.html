@@ -22,6 +22,7 @@
         <div style="display:flex; gap:20px; font-size:16px;">
             <a href="#about" style="text-decoration:none; color:#333;">About</a>
             <a href="#services" style="text-decoration:none; color:#333;">Services</a>
+            <a href="#mortgage-calculator" style="text-decoration:none; color:#333;">Mortgage Calculator</a>
             <a href="#testimonials" style="text-decoration:none; color:#333;">Testimonials</a>
             <a href="#contact" style="text-decoration:none; color:#333;">Contact</a>
         </div>
@@ -109,6 +110,88 @@
         </div>
     </div>
 
+        <!-- MORTGAGE CALCULATOR SECTION -->
+    <div id="mortgage-calculator" style="padding:60px 20px; max-width:900px; margin:40px auto;">
+
+        <h2 style="font-size:32px; margin-bottom:10px; text-align:center;">Mortgage Calculator</h2>
+        <p style="font-size:16px; color:#555; text-align:center; margin-bottom:30px;">
+            Estimate your monthly mortgage payments in seconds.
+        </p>
+
+        <div style="
+            background:white;
+            border-radius:12px;
+            box-shadow:0 4px 16px rgba(0,0,0,0.08);
+            padding:30px;
+            display:flex;
+            flex-wrap:wrap;
+            gap:30px;
+            justify-content:space-between;
+        ">
+
+            <!-- FORM -->
+            <form id="mortgage-form" style="flex:1; min-width:260px;">
+                <div style="margin-bottom:15px;">
+                    <label for="homePrice" style="display:block; margin-bottom:5px; font-weight:bold;">Home Price (€)</label>
+                    <input type="number" id="homePrice" required value="350000" min="0" step="1000" style="
+                        width:100%;
+                        padding:10px;
+                        border-radius:6px;
+                        border:1px solid #ccc;
+                        box-sizing:border-box;
+                    ">
+                </div>
+
+                <div style="margin-bottom:15px;">
+                    <label for="deposit" style="display:block; margin-bottom:5px; font-weight:bold;">Deposit / Down Payment (€)</label>
+                    <input type="number" id="deposit" required value="50000" min="0" step="1000" style="
+                        width:100%;
+                        padding:10px;
+                        border-radius:6px;
+                        border:1px solid #ccc;
+                        box-sizing:border-box;
+                    ">
+                </div>
+
+                <div style="margin-bottom:15px;">
+                    <label for="interestRate" style="display:block; margin-bottom:5px; font-weight:bold;">Interest Rate (% per year)</label>
+                    <input type="number" id="interestRate" required value="4" min="0" step="0.01" style="
+                        width:100%;
+                        padding:10px;
+                        border-radius:6px;
+                        border:1px solid #ccc;
+                        box-sizing:border-box;
+                    ">
+                </div>
+
+                <div style="margin-bottom:20px;">
+                    <label for="termYears" style="display:block; margin-bottom:5px; font-weight:bold;">Term (years)</label>
+                    <input type="number" id="termYears" required value="30" min="1" step="1" style="
+                        width:100%;
+                        padding:10px;
+                        border-radius:6px;
+                        border:1px solid #ccc;
+                        box-sizing:border-box;
+                    ">
+                </div>
+
+                <button type="submit" style="
+                    width:100%;
+                    padding:12px;
+                    border:none;
+                    border-radius:8px;
+                    background:#1a73e8;
+                    color:white;
+                    font-size:16px;
+                    font-weight:bold;
+                    cursor:pointer;
+                ">
+                    Calculate Payment
+                </button>
+
+                <div id="mortgage-error" style="color:#d32f2f; margin-top:10px; font-size:14px; display:none;"></div>
+            </form>
+    
     <!-- SERVICES SECTION -->
     <div id="services" style="background:white; padding:60px 20px;">
         <h2 style="text-align:center; font-size:32px; margin-bottom:30px;">Our Services</h2>
