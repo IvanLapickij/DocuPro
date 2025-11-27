@@ -1,262 +1,165 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8" />
     <title>MyBank - Secure Digital Banking</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
 </head>
-<body style="margin:0; font-family:Arial, sans-serif; background:#f4f6f8; color:#333;">
+<body>
 
     <!-- NAVBAR -->
-    <div style="
-        background:white;
-        padding:15px 25px;
-        display:flex;
-        justify-content:space-between;
-        align-items:center;
-        box-shadow:0 2px 10px rgba(0,0,0,0.1);
-        position:sticky;
-        top:0;
-        z-index:10;
-    ">
-        <div style="font-size:24px; font-weight:bold; color:#1a73e8;">MyBank</div>
+    <div class="navbar">
+        <div class="navbar-logo">MyBank</div>
 
-        <div style="display:flex; gap:20px; font-size:16px;">
-            <a href="#about" style="text-decoration:none; color:#333;">About</a>
-            <a href="#services" style="text-decoration:none; color:#333;">Services</a>
-            <a href="#mortgage-calculator" style="text-decoration:none; color:#333;">Mortgage Calculator</a>
-            <a href="#testimonials" style="text-decoration:none; color:#333;">Testimonials</a>
-            <a href="#contact" style="text-decoration:none; color:#333;">Contact</a>
+        <div class="navbar-links">
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#mortgage-calculator">Mortgage Calculator</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#contact">Contact</a>
         </div>
 
-        <button style="
-            background:#1a73e8;
-            color:white;
-            padding:10px 18px;
-            border:none;
-            border-radius:6px;
-            cursor:pointer;
-        ">Login</button>
+        <button class="btn btn-primary">Login</button>
     </div>
 
     <!-- HERO SECTION -->
-    <div style="
-        background:linear-gradient(135deg, #1a73e8, #4f9fed);
-        color:white;
-        padding:80px 20px;
-        text-align:center;
-    ">
-        <h1 style="font-size:42px; margin-bottom:15px;">Modern Banking Made Simple</h1>
-        <p style="font-size:20px; margin-bottom:30px;">
-            Manage your money safely and easily from anywhere in the world.
-        </p>
-        <button style="
-            padding:15px 30px;
-            font-size:18px;
-            background:white;
-            color:#1a73e8;
-            border:none;
-            border-radius:8px;
-            cursor:pointer;
-            font-weight:bold;
-        ">Open an Account</button>
+    <div class="hero">
+        <h1>Modern Banking Made Simple</h1>
+        <p>Manage your money safely and easily from anywhere in the world.</p>
+        <button class="btn btn-hero">Open an Account</button>
     </div>
 
     <!-- ABOUT SECTION -->
-    <div id="about" style="padding:60px 20px; max-width:1000px; margin:auto; text-align:center;">
-        <h2 style="font-size:32px; margin-bottom:20px;">Why Choose MyBank?</h2>
-        <p style="font-size:18px; color:#555; max-width:700px; margin:auto;">
+    <div id="about" class="section section-center">
+        <h2>Why Choose MyBank?</h2>
+        <p class="section-subtitle">
             MyBank is a next-generation digital bank offering secure, convenient, and fast financial services. 
             With millions of satisfied customers, we are committed to delivering seamless banking experiences.
         </p>
 
-        <div style="
-            display:flex;
-            gap:25px;
-            margin-top:40px;
-            flex-wrap:wrap;
-            justify-content:center;
-        ">
-            <div style="
-                background:white;
-                width:280px;
-                padding:25px;
-                border-radius:10px;
-                box-shadow:0 3px 10px rgba(0,0,0,0.1);
-            ">
+        <div class="card-grid">
+            <div class="card">
                 <h3>Secure Banking</h3>
                 <p>End-to-end encryption to keep your money and data safe.</p>
             </div>
 
-            <div style="
-                background:white;
-                width:280px;
-                padding:25px;
-                border-radius:10px;
-                box-shadow:0 3px 10px rgba(0,0,0,0.1);
-            ">
+            <div class="card">
                 <h3>Fast Transfers</h3>
                 <p>Instant transactions anywhere, anytime.</p>
             </div>
 
-            <div style="
-                background:white;
-                width:280px;
-                padding:25px;
-                border-radius:10px;
-                box-shadow:0 3px 10px rgba(0,0,0,0.1);
-            ">
+            <div class="card">
                 <h3>24/7 Support</h3>
                 <p>Our support team is always ready to assist you.</p>
             </div>
         </div>
     </div>
 
-        <!-- MORTGAGE CALCULATOR SECTION -->
-    <div id="mortgage-calculator" style="padding:60px 20px; max-width:900px; margin:40px auto;">
-
-        <h2 style="font-size:32px; margin-bottom:10px; text-align:center;">Mortgage Calculator</h2>
-        <p style="font-size:16px; color:#555; text-align:center; margin-bottom:30px;">
-            Estimate your monthly mortgage payments in seconds.
-        </p>
-
-        <div style="
-            background:white;
-            border-radius:12px;
-            box-shadow:0 4px 16px rgba(0,0,0,0.08);
-            padding:30px;
-            display:flex;
-            flex-wrap:wrap;
-            gap:30px;
-            justify-content:space-between;
-        ">
-
-            <!-- FORM -->
-            <form id="mortgage-form" style="flex:1; min-width:260px;">
-                <div style="margin-bottom:15px;">
-                    <label for="homePrice" style="display:block; margin-bottom:5px; font-weight:bold;">Home Price (€)</label>
-                    <input type="number" id="homePrice" required value="350000" min="0" step="1000" style="
-                        width:100%;
-                        padding:10px;
-                        border-radius:6px;
-                        border:1px solid #ccc;
-                        box-sizing:border-box;
-                    ">
-                </div>
-
-                <div style="margin-bottom:15px;">
-                    <label for="deposit" style="display:block; margin-bottom:5px; font-weight:bold;">Deposit / Down Payment (€)</label>
-                    <input type="number" id="deposit" required value="50000" min="0" step="1000" style="
-                        width:100%;
-                        padding:10px;
-                        border-radius:6px;
-                        border:1px solid #ccc;
-                        box-sizing:border-box;
-                    ">
-                </div>
-
-                <div style="margin-bottom:15px;">
-                    <label for="interestRate" style="display:block; margin-bottom:5px; font-weight:bold;">Interest Rate (% per year)</label>
-                    <input type="number" id="interestRate" required value="4" min="0" step="0.01" style="
-                        width:100%;
-                        padding:10px;
-                        border-radius:6px;
-                        border:1px solid #ccc;
-                        box-sizing:border-box;
-                    ">
-                </div>
-
-                <div style="margin-bottom:20px;">
-                    <label for="termYears" style="display:block; margin-bottom:5px; font-weight:bold;">Term (years)</label>
-                    <input type="number" id="termYears" required value="30" min="1" step="1" style="
-                        width:100%;
-                        padding:10px;
-                        border-radius:6px;
-                        border:1px solid #ccc;
-                        box-sizing:border-box;
-                    ">
-                </div>
-
-                <button type="submit" style="
-                    width:100%;
-                    padding:12px;
-                    border:none;
-                    border-radius:8px;
-                    background:#1a73e8;
-                    color:white;
-                    font-size:16px;
-                    font-weight:bold;
-                    cursor:pointer;
-                ">
-                    Calculate Payment
-                </button>
-
-                <div id="mortgage-error" style="color:#d32f2f; margin-top:10px; font-size:14px; display:none;"></div>
-            </form>
-    
     <!-- SERVICES SECTION -->
-    <div id="services" style="background:white; padding:60px 20px;">
-        <h2 style="text-align:center; font-size:32px; margin-bottom:30px;">Our Services</h2>
+    <div id="services" class="section section-white">
+        <h2 class="section-title-center">Our Services</h2>
 
-        <div style="
-            max-width:1000px;
-            margin:auto;
-            display:flex;
-            flex-wrap:wrap;
-            gap:25px;
-            justify-content:center;
-        ">
-            <div style="
-                width:300px; background:#f7faff; padding:25px; border-radius:10px; 
-                box-shadow:0 2px 8px rgba(0,0,0,0.05);
-            ">
+        <div class="card-grid">
+            <div class="card service-card">
                 <h3>Savings Accounts</h3>
                 <p>High interest rates and no hidden fees.</p>
             </div>
 
-            <div style="
-                width:300px; background:#f7faff; padding:25px; border-radius:10px; 
-                box-shadow:0 2px 8px rgba(0,0,0,0.05);
-            ">
+            <div class="card service-card">
                 <h3>Loans & Credit</h3>
                 <p>Flexible loan options with low interest rates.</p>
             </div>
 
-            <div style="
-                width:300px; background:#f7faff; padding:25px; border-radius:10px; 
-                box-shadow:0 2px 8px rgba(0,0,0,0.05);
-            ">
+            <div class="card service-card">
                 <h3>Business Banking</h3>
                 <p>Banking solutions tailored for small businesses.</p>
             </div>
         </div>
     </div>
 
+    <!-- MORTGAGE CALCULATOR SECTION -->
+    <div id="mortgage-calculator" class="section mortgage-section">
+        <h2>Mortgage Calculator</h2>
+        <p class="section-subtitle">
+            Estimate your monthly mortgage payments in seconds.
+        </p>
+
+        <div class="mortgage-container">
+
+            <!-- FORM -->
+            <form id="mortgage-form" class="mortgage-form">
+                <div class="form-group">
+                    <label for="homePrice">Home Price (€)</label>
+                    <input type="number" id="homePrice" required value="350000" min="0" step="1000">
+                </div>
+
+                <div class="form-group">
+                    <label for="deposit">Deposit / Down Payment (€)</label>
+                    <input type="number" id="deposit" required value="50000" min="0" step="1000">
+                </div>
+
+                <div class="form-group">
+                    <label for="interestRate">Interest Rate (% per year)</label>
+                    <input type="number" id="interestRate" required value="4" min="0" step="0.01">
+                </div>
+
+                <div class="form-group">
+                    <label for="termYears">Term (years)</label>
+                    <input type="number" id="termYears" required value="30" min="1" step="1">
+                </div>
+
+                <button type="submit" class="btn btn-primary full-width">
+                    Calculate Payment
+                </button>
+
+                <div id="mortgage-error" class="error-message"></div>
+            </form>
+
+            <!-- RESULTS -->
+            <div class="mortgage-results">
+                <h3>Results</h3>
+
+                <p>
+                    <strong>Loan Amount:</strong>
+                    <span id="loanAmountDisplay">€300,000.00</span>
+                </p>
+                <p>
+                    <strong>Estimated Monthly Payment:</strong>
+                    <span id="monthlyPaymentDisplay">€1,432.25</span>
+                </p>
+                <p>
+                    <strong>Total Paid Over Term:</strong>
+                    <span id="totalPaidDisplay">€515,609.00</span>
+                </p>
+                <p>
+                    <strong>Total Interest Paid:</strong>
+                    <span id="totalInterestDisplay">€215,609.00</span>
+                </p>
+
+                <p class="fine-print">
+                    * This is an estimate only and does not constitute a loan offer. Actual payments may vary.
+                </p>
+            </div>
+        </div>
+    </div>
+
     <!-- TESTIMONIALS -->
-    <div id="testimonials" style="padding:60px 20px; text-align:center;">
-        <h2 style="font-size:32px; margin-bottom:30px;">What Our Customers Say</h2>
+    <div id="testimonials" class="section section-center">
+        <h2>What Our Customers Say</h2>
         
-        <div style="
-            display:flex; justify-content:center; flex-wrap:wrap; gap:25px; max-width:900px; margin:auto;
-        ">
-            <div style="
-                width:280px; background:white; padding:20px; border-radius:10px; 
-                box-shadow:0 2px 10px rgba(0,0,0,0.1);
-            ">
+        <div class="card-grid testimonials-grid">
+            <div class="card testimonial-card">
                 <p>"Fast, smooth, and secure! Best banking experience ever."</p>
                 <strong>- Sarah L.</strong>
             </div>
 
-            <div style="
-                width:280px; background:white; padding:20px; border-radius:10px; 
-                box-shadow:0 2px 10px rgba(0,0,0,0.1);
-            ">
+            <div class="card testimonial-card">
                 <p>"Customer service is excellent. Highly recommended."</p>
                 <strong>- Mark T.</strong>
             </div>
 
-            <div style="
-                width:280px; background:white; padding:20px; border-radius:10px; 
-                box-shadow:0 2px 10px rgba(0,0,0,0.1);
-            ">
+            <div class="card testimonial-card">
                 <p>"Their app made managing my finances so easy!"</p>
                 <strong>- Emily K.</strong>
             </div>
@@ -264,16 +167,10 @@
     </div>
 
     <!-- FOOTER -->
-    <div id="contact" style="
-        background:#1a73e8;
-        color:white;
-        padding:40px 20px;
-        text-align:center;
-        margin-top:50px;
-    ">
+    <div id="contact" class="footer">
         <h2>Contact Us</h2>
         <p>Email: support@mybank.com | Phone: +1 234 567 8900</p>
-        <p style="margin-top:20px;">© 2025 MyBank. All Rights Reserved.</p>
+        <p class="footer-copy">© 2025 MyBank. All Rights Reserved.</p>
     </div>
 
 </body>
